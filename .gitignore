@@ -1,34 +1,380 @@
-# Gradle files
-.gradle/
-build/
-
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
-*.jks
-*.keystore
-
-# Google Services (e.g. APIs or Firebase)
-google-services.json
-
-# Android Profiling
-*.hprof
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuturEd Admit Card Hub</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Futuristic background with subtle glow and particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, #00ffff 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, #ff00ff 0%, transparent 50%),
+                        linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        /* Particle effects */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: float 6s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-bottom: 1px solid #00ffff;
+            box-shadow: 0 0 20px #00ffff;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px #00ffff;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+            to { text-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff; }
+        }
+        
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            gap: 40px;
+        }
+        
+        section {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #ff00ff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            color: #00ffff;
+            text-shadow: 0 0 5px #00ffff;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        input, select {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-family: inherit;
+            border: 1px solid #ff00ff;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 10px #00ffff;
+        }
+        
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        button {
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            color: #000;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.8);
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        /* Shiny effect on buttons */
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #00ffff;
+            display: none;
+        }
+        
+        #downloadLink {
+            display: block;
+            margin-top: 10px;
+            padding: 10px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        #downloadLink:hover {
+            transform: scale(1.05);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-top: 1px solid #ff00ff;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 600px) {
+            main {
+                margin: 20px;
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <header>
+        <h1>FuturEd Admit Card Hub</h1>
+        <p>Download HD Admit Cards & Check Exam Eligibility – For 10th, 12th, UG, PG & Govt Exams</p>
+    </header>
+    
+    <main>
+        <section id="admit-section">
+            <h2>Download Admit Card</h2>
+            <form id="admitForm">
+                <input type="text" id="studentName" placeholder="Full Name" required>
+                <input type="text" id="rollNumber" placeholder="Roll Number" required>
+                <select id="examType" required>
+                    <option value="">Select Exam Type</option>
+                    <option value="10th">10th Class (CBSE/ICSE/State Board)</option>
+                    <option value="12th">12th Class (CBSE/ICSE/State Board)</option>
+                    <option value="ug">Under Graduation (B.A./B.Sc./B.Com/Engineering)</option>
+                    <option value="pg">Post Graduation (M.A./M.Sc./MBA)</option>
+                    <option value="govt">Government Exams (UPSC/SSC/Banking/Railway)</option>
+                </select>
+                <input type="date" id="examDate" placeholder="Exam Date (Optional)" required>
+                <button type="submit">Generate & Download HD Admit Card</button>
+            </form>
+            <div id="admitResult">
+                <p>Your HD admit card is ready! It includes futuristic QR code for quick verification.</p>
+                <a id="downloadLink" href="#" download="admit-card-hd.pdf">📥 Download HD Admit Card</a>
+            </div>
+        </section>
+        
+        <section id="eligibility-section">
+            <h2>Exam Eligibility Scanner</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #ff00ff;">Enter your details to scan eligibility for upcoming exams. Powered by AI insights!</p>
+            <form id="eligibilityForm">
+                <input type="number" id="age" placeholder="Your Age" min="14" max="60" required>
+                <select id="educationLevel" required>
+                    <option value="">Highest Education Level</option>
+                    <option value="10th">10th Passed</option>
+                    <option value="12th">12th Passed</option>
+                    <option value="ug">Under Graduation Completed</option>
+                    <option value="pg">Post Graduation Completed</option>
+                </select>
+                <input type="text" id="stream" placeholder="Stream (e.g., Science/Arts/Commerce/Engineering)" required>
+                <input type="number" id="percentage" placeholder="Last Exam % (e.g., 85)" min="0" max="100" required>
+                <button type="submit">Scan Eligibility</button>
+            </form>
+            <div id="eligibilityResult">
+                <p id="eligibleExams"></p>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 FuturEd. Secure & Instant Access for All Students. | Disclaimer: Mock demo for illustration; integrate with official APIs for real use.</p>
+    </footer>
+    
+    <script>
+        // Generate floating particles for futuristic effect
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+        
+        // Admit Card Form Handler
+        document.getElementById('admitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('studentName').value;
+            const roll = document.getElementById('rollNumber').value;
+            const exam = document.getElementById('examType').value;
+            const date = document.getElementById('examDate').value;
+            
+            if (name && roll && exam && date) {
+                // Mock HD admit card generation (in real app, use PDF library like jsPDF)
+                const admitResult = document.getElementById('admitResult');
+                admitResult.style.display = 'block';
+                const link = document.getElementById('downloadLink');
+                link.href = `data:application/pdf;base64,JVBERi0xLjQKJc...`; // Placeholder for base64 PDF; replace with generated PDF
+                link.download = `${name.replace(/\s+/g, '_')}_Admit_Card_${exam}_${date}.pdf`;
+                
+                // Scroll to result
+                admitResult.scrollIntoView({ behavior: 'smooth' });
+                
+                // Futuristic notification
+                alert(`🚀 Admit Card Generated! HD version with holographic effects ready for ${exam}. Download now.`);
+            }
+        });
+        
+        // Eligibility Form Handler
+        document.getElementById('eligibilityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const age = parseInt(document.getElementById('age').value);
+            const edu = document.getElementById('educationLevel').value;
+            const stream = document.getElementById('stream').value.toLowerCase();
+            const perc = parseInt(document.getElementById('percentage').value);
+            
+            if (age && edu && stream && perc) {
+                let eligibleCount = 0;
+                let examsList = [];
+                
+                // Simple logic for eligibility (expand for real AI integration)
+                if (edu === '10th' && perc >= 60) {
+                    eligibleCount += 2;
+                    examsList.push('• JEE Main (if Science)', '• NEET (if Biology)');
+                }
+                if (edu === '12th' && perc >= 70 && age >= 17) {
+                    eligibleCount += 3;
+                    examsList.push('• CUET UG', '• CLAT (if Arts/Law)', '• NATA (if Architecture)');
+                }
+                if (edu === 'ug' && perc >= 60 && age >= 20) {
+                    eligibleCount += 4;
+                    examsList.push('• GATE', '• CAT/MAT', '• UPSC CSE Prelims', '• SSC CGL');
+                }
+                if (edu === 'pg' && perc >= 65 && age >= 22) {
+                    eligibleCount += 2;
+                    examsList.push('• NET/JRF', '• GRE (for abroad)');
+                }
+                if (stream.includes('commerce') || stream.includes('bank')) {
+                    eligibleCount += 1;
+                    examsList.push('• IBPS PO/Clerk');
+                }
+                
+                const result = document.getElementById('eligibilityResult');
+                const eligibleDiv = document.getElementById('eligibleExams');
+                eligibleDiv.innerHTML = `<strong>🚀 You are eligible for <span style="color: #00ffff;">${eligibleCount}</span> exams!</strong><br><br>${examsList.join('<br>') || '• Explore general options like Olympiads.'}`;
+                result.style.display = 'block';
+                
+                // Futuristic glow effect on result
+                result.style.boxShadow = '0 0 20px #00ffff';
+                setTimeout(() => { result.style.boxShadow = 'none'; }, 3000);
+                
+                result.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
